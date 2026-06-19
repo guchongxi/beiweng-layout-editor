@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>碑文排版编辑器</title>
+  <link rel="stylesheet" href="./src/styles.css?v=20260619-0331" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel left-panel">
+      <fieldset>
+        <legend>主碑文</legend>
+        <div class="main-block-toolbar">
+          <span class="hint">每个中榜块按换行生成竖列，整体围绕中轴居中。</span>
+          <button id="addMainBlock" type="button" class="primary compact-button">新增块</button>
+        </div>
+        <div id="mainBlocks"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>辈分名单</legend>
+        <div class="group-tabs" id="groupTabs">
+          <button type="button" class="tab-button" data-side="left">左侧</button>
+          <button type="button" class="tab-button" data-side="right">右侧</button>
+          <button id="addRow" type="button" class="primary">新增行</button>
+        </div>
+        <div id="groups"></div>
+      </fieldset>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <h1>碑文排版编辑器</h1>
+        <div class="hint">矩形碑面排版：生成、拖拽、微调、导出 SVG/PNG。</div>
+      </div>
+      <div class="canvas-wrap">
+        <div class="canvas-frame">
+          <svg id="canvas" viewBox="0 0 900 1320" role="img" aria-label="碑文排版画布"></svg>
+          <div id="selectionHint" class="selection-hint" hidden>已选中，可用方向键微调位置，长按方向键加速移动</div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="panel right-panel">
+      <fieldset>
+        <legend>排版设置</legend>
+        <div class="row">
+          <label>主文字号
+            <input id="mainSize" type="number" value="74" min="28" max="120" />
+          </label>
+          <label>辈分字号
+            <input id="smallSize" type="number" value="26" min="14" max="52" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="resetLayout" type="button">重置布局</button>
+          <button id="undoMove" type="button" disabled hidden>撤销</button>
+        </div>
+        <div class="zoom-controls" aria-label="画布缩放">
+          <button id="zoomOut" type="button">缩小</button>
+          <output id="zoomValue">100%</output>
+          <button id="zoomIn" type="button">放大</button>
+          <button id="zoomFit" type="button">适配</button>
+        </div>
+        <p class="hint">按当前录入内容重新自动排列，会覆盖已手动拖拽的位置。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>导出</legend>
+        <div class="actions">
+          <button id="exportSvg" type="button" class="primary">导出 SVG</button>
+          <button id="exportPng" type="button">导出 PNG</button>
+          <button id="exportProject" type="button">导出工程 JSON</button>
+          <button id="importProject" type="button">导入工程 JSON</button>
+          <button id="clearSaved" type="button" class="danger">清空自动保存</button>
+        </div>
+        <input id="projectFile" type="file" accept="application/json,.json" hidden />
+        <p class="hint">SVG 保留可编辑文本和坐标；PNG 适合发给加工方快速预览。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>当前规则</legend>
+        <p class="hint">辈分名单按左右、行、辈分分组、辈分块、姓名五级结构排版；内容增多时碑面自动加长。</p>
+      </fieldset>
+    </aside>
+  </div>
+
+  <script src="./src/main.js?v=20260619-0331"></script>
+</body>
+</html>
